@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Baby!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f3f9e3; /* Light pastel green */
+            --accent-pink: #ff85a1;
+            --dark-text: #5d4037;
+            --purple-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart {
+            position: fixed;
+            color: var(--accent-pink);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* --- Sections --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- Landing Page --- */
+        #landing { background-color: var(--bg-color); }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .subtitle { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.8; }
+
+        .btn-main {
+            background: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 133, 161, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-main:hover { transform: scale(1.05); }
+
+        /* --- Gallery Section --- */
+        #gallery-section { background-color: #fffdf7; }
+
+        .upload-controls {
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        input[type="file"] { margin-bottom: 10px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Message Section --- */
+        #message-section {
+            background: var(--purple-bg);
+            color: white;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .message-card h2 { font-family: 'Dancing Script', cursive; font-size: 3rem; }
+        .message-card p { line-height: 1.8; font-size: 1.1rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Landing Page -->
+    <section id="landing">
+        <h1>Happy Birthday, Baby! ❤️</h1>
+        <p class="subtitle">Today is all about celebrating you and the joy you bring to my life.</p>
+        <button class="btn-main" onclick="showGallery()">Start the Celebration ✨</button>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery-section" class="hidden">
+        <div class="upload-controls">
+            <h3>Upload Our Memories</h3>
+            <p>Choose 6 photos to create your birthday gallery</p>
+            <input type="file" id="imageInput" accept="image/*" multiple>
+        </div>
+        
+        <div class="grid" id="photoGrid">
+            <!-- Photos will appear here -->
+        </div>
+
+        <button class="btn-main" style="margin-top: 50px;" onclick="showMessage()">Read My Message 💌</button>
+    </section>
+
+    <!-- Message Section -->
+    <section id="message-section" class="hidden">
+        <div class="message-card">
+            <h2>A Special Message for You</h2>
+            <p>
+                Happy Birthday to the most beautiful soul in my life. You make my world brighter 
+                just by being in it. Every smile of yours feels like a gift meant just for me. 
+                Thank you for loving me, supporting me, and understanding me.
+            </p>
+            <p>
+                With you, every moment becomes special and meaningful. I wish you endless 
+                happiness, success, and peace today and always. I'm grateful every day 
+                that I get to call you mine.
+            </p>
+            <p style="font-family: 'Dancing Script'; font-size: 1.5rem; color: #ffd1dc;">
+                Happy Birthday, my love! ❤️
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // --- Navigation Logic ---
+        function showGallery() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('gallery-section').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function showMessage() {
+            document.getElementById('gallery-section').classList.add('hidden');
+            document.getElementById('message-section').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // --- Photo Upload Logic ---
+        const imageInput = document.getElementById('imageInput');
+        const photoGrid = document.getElementById('photoGrid');
+
+        imageInput.addEventListener('change', function() {
+            photoGrid.innerHTML = ''; // Clear existing photos
+            const files = Array.from(this.files).slice(0, 6); // Limit to 6
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    photoGrid.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // --- Floating Hearts Logic ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.body.appendChild(heart);
+            
+            // Start the float animation
+            heart.style.animation = `float ${heart.style.animationDuration} linear forwards`;
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300); // Create a new heart every 300ms
+    </script>
+</body>
+</html>
